@@ -2,9 +2,23 @@
 
 A responsive, heritage Indian saree e-commerce storefront and dedicated browser-local Admin Dashboard built with **HTML5, CSS3, Vanilla JavaScript (ES6+), JSON, LocalStorage, and IndexedDB** — with zero backend, database, or payment gateway.
 
+## Live Storefront
+
+**[Open the Digital Seller storefront](https://velmuruganvaradharaj1122.github.io/Digital-seller/)**
+
+The screenshots below are captured from the published GitHub Pages site at desktop and mobile viewport sizes.
+
+<p align="center">
+  <img src="docs/screenshots/storefront-desktop.png" width="100%" alt="Digital Seller storefront homepage on desktop, showing its navigation and handloom saree collections." />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/storefront-mobile.png" width="48%" alt="Digital Seller storefront homepage in a mobile viewport." />
+</p>
+
 ## Quick Start
 
-Browsers restrict `fetch('data/*.json')` over `file://`, so run a local static HTTP server from the repository root:
+To run the storefront locally, use a static HTTP server from the repository root. This is required because browsers restrict `fetch('data/*.json')` over `file://`.
 
 ```bash
 python -m http.server 8000
