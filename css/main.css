@@ -94,6 +94,7 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-offset, 108px) + 16px);
   -webkit-text-size-adjust: 100%;
   overflow-x: clip;
 }
@@ -111,8 +112,14 @@ body {
   flex-direction: column;
 }
 
+body:not(.admin-body) {
+  padding-top: var(--header-offset, 108px);
+}
+
 main {
   flex: 1;
+  position: relative;
+  z-index: 1;
 }
 
 img {
@@ -258,6 +265,17 @@ p {
   margin-inline: auto;
 }
 
+/* Fixed Top Header Wrapper (Announcement Bar + Navigation Bar) */
+#site-header-root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 250;
+  background-color: var(--color-ivory-50);
+}
+
 /* Announcement Bar */
 .announcement-bar {
   background-color: var(--color-maroon-700);
@@ -270,13 +288,12 @@ p {
   border-bottom: 1px solid var(--color-gold-500);
 }
 
-/* Sticky Editorial Navigation Bar (Solid, Zero Glassmorphism) */
+/* Editorial Navigation Bar (Solid, Zero Glassmorphism) */
 .site-header {
-  position: sticky;
-  top: 0;
-  z-index: 200;
+  position: relative;
   background-color: var(--color-ivory-50);
   border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 2px 10px rgba(34, 34, 34, 0.06);
 }
 
 .header-inner {

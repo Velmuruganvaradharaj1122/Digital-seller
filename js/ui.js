@@ -334,6 +334,24 @@
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && drawer.classList.contains('is-open')) setOpen(false);
       });
+
+      // Keep body padding-top and sticky offsets synced with exact fixed header height
+      const syncHeaderOffset = () => {
+        const h = headerHost.getBoundingClientRect().height;
+        if (h > 0) {
+          document.documentElement.style.setProperty('--header-offset', `${Math.ceil(h)}px`);
+        }
+      };
+      syncHeaderOffset();
+      window.requestAnimationFrame(syncHeaderOffset);
+      if (!window.__thariHeaderResizeBound) {
+        window.__thariHeaderResizeBound = true;
+        window.addEventListener('resize', syncHeaderOffset);
+      }
+      if (typeof ResizeObserver !== 'undefined' && !headerHost.dataset.roBound) {
+        headerHost.dataset.roBound = '1';
+        new ResizeObserver(syncHeaderOffset).observe(headerHost);
+      }
     }
 
     if (footerHost) {

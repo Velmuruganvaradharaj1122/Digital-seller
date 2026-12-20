@@ -5,6 +5,7 @@
 
 .admin-body {
   background: var(--color-ivory-50);
+  padding-top: 0;
 }
 
 .admin-shell {
