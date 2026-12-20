@@ -1,0 +1,23 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs & temp
+*.log
+tmp/
+temp/
+.cache/
+
+# Node / Python scratch (if used for testing)
+node_modules/
+__pycache__/
+*.pyc
+test-screenshots-tmp/

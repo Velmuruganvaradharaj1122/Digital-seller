@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Heritage | Thari &amp; Co.</title>
+  <link rel="icon" href="assets/images/branding/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="site-header-root"></div>
+  <div id="storage-warnings-root"></div>
+
+  <main id="main-content">
+    <section class="hero" style="min-height:340px;">
+      <img src="assets/images/banners/promo-handloom.jpg" alt="Handloom silk weaving at Kanchipuram" class="hero-media" loading="eager">
+      <div class="hero-scrim"></div>
+      <div class="container hero-content">
+        <span class="section-eyebrow">The Meaning of Thari</span>
+        <h1>Celebrating the Rhythm of the Loom</h1>
+        <p><em>Thari</em> — the Tamil word for handloom — honors the patience, precision, and living heritage behind every Indian saree.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width:900px;">
+        <span class="section-eyebrow">Our Story</span>
+        <h2>Six Regional Traditions, One Curated Wardrobe</h2>
+        <hr class="zari-rule">
+        <p>Thari &amp; Co. brings together distinct Indian weaving traditions — temple-bordered Kanchipuram mulberry silks, crisp Mangalagiri and Tant cottons, airy Kota and Chanderi linen blends, opulent bridal tissue silks, embroidered designer drapes, and luminous Banarasi brocades.</p>
+        <p>This static Phase 1 storefront is engineered as a fast, zero-backend boutique experience demonstrating rich product filtering, dedicated product galleries with zoom, persistent cart management, and a browser-local Admin Dashboard.</p>
+
+        <div class="values-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:2rem;">
+          <article class="value-card">
+            <h3>Kanchipuram Silk</h3>
+            <p>Korvai borders and pure zari motifs celebrated for durability and rich ceremonial drape.</p>
+          </article>
+          <article class="value-card">
+            <h3>Cotton &amp; Linen</h3>
+            <p>Featherlight everyday weaves designed for breathability in warm tropical climates.</p>
+          </article>
+          <article class="value-card">
+            <h3>Care &amp; Longevity</h3>
+            <p>Dry clean silk sarees, refold periodically to protect zari lines, and store wrapped in unbleached muslin.</p>
+          </article>
+        </div>
+
+        <div style="margin-top:2.5rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+          <a href="shop.html" class="btn btn-primary">Explore the Catalogue</a>
+          <a href="contact.html" class="btn btn-outline">Contact Our Boutique</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-root"></div>
+
+  <script src="js/validation.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      await window.ThariStorage.init();
+      window.ThariUI.renderCustomerShell('about');
+      window.ThariUI.hydrateImages(document);
+    });
+  </script>
+</body>
+</html>

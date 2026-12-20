@@ -1,0 +1,13 @@
+{
+  "storeName": "Thari & Co.",
+  "tagline": "Handwoven Heritage Sarees",
+  "email": "care@thariandco.example",
+  "phone": "+91 44 2815 0000",
+  "address": "42 Weaver Street, Mylapore, Chennai, Tamil Nadu 600004",
+  "hours": "Mon – Sat: 10:00 AM – 8:00 PM IST",
+  "currency": "INR",
+  "freeShippingThreshold": 4999,
+  "flatShippingFee": 199,
+  "gstPercent": 5,
+  "announcementText": "Complimentary insured shipping across India on orders above ₹4,999 · Phase 1 Static Storefront Demo"
+}

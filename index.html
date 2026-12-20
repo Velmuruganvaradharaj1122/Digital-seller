@@ -1,1 +1,132 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Thari & Co. | Concept</title><link rel="stylesheet" href="styles.css"><header><strong style="font:28px Georgia">THARI & CO.</strong><nav><button onclick="location.hash='shop'">Store</button> <button onclick="location.hash='admin'">Admin demo</button> <button onclick="location.hash='cart'">Cart <span id=count></span></button></nav></header><main id=app><h1>Thari &amp; Co.</h1><p>Loading catalogue… If this remains visible, open this file in Chrome with JavaScript enabled.</p></main><script src="app.js"></script>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thari &amp; Co. | Handwoven Heritage Sarees</title>
+  <meta name="description" content="Thari & Co. — Premium Indian handloom sarees featuring Kanchipuram silk, cotton, linen, bridal, designer, and traditional weaves.">
+  <link rel="icon" href="assets/images/branding/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="site-header-root"></div>
+  <div id="storage-warnings-root"></div>
+
+  <main id="main-content">
+    <div id="hero-root"></div>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Browse By Weave</span>
+            <h2>Curated Categories</h2>
+            <p class="section-subtitle">From heirloom temple-border Kanchipuram silks to breezy handwoven cottons and linens.</p>
+          </div>
+          <a href="shop.html" class="btn btn-outline btn-sm">View All Sarees</a>
+        </div>
+        <div class="category-grid" id="home-categories">
+          <div class="skeleton-card" style="height:240px;"></div>
+          <div class="skeleton-card" style="height:240px;"></div>
+          <div class="skeleton-card" style="height:240px;"></div>
+          <div class="skeleton-card" style="height:240px;"></div>
+          <div class="skeleton-card" style="height:240px;"></div>
+          <div class="skeleton-card" style="height:240px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Editor's Selection</span>
+            <h2>Featured Collections</h2>
+            <p class="section-subtitle">Signature sarees distinguished by intricate zari work and timeless color stories.</p>
+          </div>
+          <a href="shop.html?sort=featured" class="btn btn-outline btn-sm">Explore Featured</a>
+        </div>
+        <div class="product-grid" id="home-featured">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Fresh Off The Loom</span>
+            <h2>New Arrivals</h2>
+            <p class="section-subtitle">Recently catalogued drapes ready for celebrations, gatherings, and effortless daily wear.</p>
+          </div>
+          <a href="shop.html?sort=newest" class="btn btn-outline btn-sm">See New Arrivals</a>
+        </div>
+        <div class="product-grid" id="home-arrivals"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container" id="home-promo"></div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Customer Favourites</span>
+            <h2>Best-Selling Weaves</h2>
+            <p class="section-subtitle">Cherished classics admired across generations for drape, luster, and craftsmanship.</p>
+          </div>
+          <a href="shop.html" class="btn btn-outline btn-sm">Shop Complete Catalogue</a>
+        </div>
+        <div class="product-grid" id="home-bestsellers"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div style="text-align:center;margin-bottom:2rem;">
+          <span class="section-eyebrow">The Thari Promise</span>
+          <h2>Crafted With Reverence</h2>
+          <hr class="zari-rule zari-rule--center">
+        </div>
+        <div class="values-grid">
+          <article class="value-card">
+            <h3>Authentic Handloom</h3>
+            <p>Celebrating regional weaving legacies from Kanchipuram, Varanasi, Mangalagiri, and Chanderi clusters.</p>
+          </article>
+          <article class="value-card">
+            <h3>Curated Quality</h3>
+            <p>Every drape includes clear fabric, dimension, origin, and care details so you choose with confidence.</p>
+          </article>
+          <article class="value-card">
+            <h3>Transparent Pricing</h3>
+            <p>Straightforward INR pricing, discount savings, and live stock availability directly from our catalogue.</p>
+          </article>
+          <article class="value-card">
+            <h3>Local Admin Control</h3>
+            <p>Add, edit, upload real photographs, and organize collections instantly using the Demo Admin Console.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-root"></div>
+
+  <script src="js/validation.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

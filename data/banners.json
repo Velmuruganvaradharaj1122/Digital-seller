@@ -1,0 +1,35 @@
+[
+  {
+    "id": "ban-hero-1",
+    "title": "Woven in Gold, Draped in Heritage",
+    "subtitle": "Explore authentic Kanchipuram silks, luminous Banarasi brocades, and breathable handloom weaves curated by Thari & Co.",
+    "ctaLabel": "Explore Sarees",
+    "ctaHref": "shop.html",
+    "image": "assets/images/banners/hero-kanchipuram.jpg",
+    "placement": "hero",
+    "sortOrder": 1,
+    "active": true
+  },
+  {
+    "id": "ban-hero-2",
+    "title": "The Bridal Trousseau Edit",
+    "subtitle": "Rich crimson tissue silks, heritage zari borders, and heirloom weaves crafted for your most cherished moments.",
+    "ctaLabel": "Shop Bridal Edit",
+    "ctaHref": "shop.html?category=bridal",
+    "image": "assets/images/banners/hero-banarasi.jpg",
+    "placement": "hero",
+    "sortOrder": 2,
+    "active": true
+  },
+  {
+    "id": "ban-promo-1",
+    "title": "From the Master Weaver's Loom",
+    "subtitle": "Every Thari & Co. saree celebrates generations of Indian handloom artistry — from jacquard silk looms in Tamil Nadu to airy cotton and Chanderi clusters.",
+    "ctaLabel": "Discover Kanchipuram",
+    "ctaHref": "shop.html?category=kanchipuram-silk",
+    "image": "assets/images/banners/promo-handloom.jpg",
+    "placement": "promo",
+    "sortOrder": 1,
+    "active": true
+  }
+]

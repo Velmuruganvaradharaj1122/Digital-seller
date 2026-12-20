@@ -1,0 +1,56 @@
+[
+  {
+    "id": "kanchipuram-silk",
+    "name": "Kanchipuram Silk",
+    "slug": "kanchipuram-silk",
+    "description": "Pure mulberry silk sarees handwoven in Kanchipuram with traditional temple borders and rich zari pallus.",
+    "image": "assets/images/products/cotton-02.jpg",
+    "sortOrder": 1,
+    "active": true
+  },
+  {
+    "id": "cotton",
+    "name": "Cotton",
+    "slug": "cotton",
+    "description": "Breathable handloom cotton sarees ideal for everyday grace, workwear, and warm Indian summers.",
+    "image": "assets/images/products/cotton-01.jpg",
+    "sortOrder": 2,
+    "active": true
+  },
+  {
+    "id": "linen",
+    "name": "Linen",
+    "slug": "linen",
+    "description": "Airy, softly structured linen and Kota weaves designed for effortless contemporary draping.",
+    "image": "assets/images/products/linen-01.jpg",
+    "sortOrder": 3,
+    "active": true
+  },
+  {
+    "id": "bridal",
+    "name": "Bridal",
+    "slug": "bridal",
+    "description": "Heirloom tissue and heavy zari bridal silks crafted for muhurtham ceremonies and grand celebrations.",
+    "image": "assets/images/categories/cat-bridal.jpg",
+    "sortOrder": 4,
+    "active": true
+  },
+  {
+    "id": "designer",
+    "name": "Designer",
+    "slug": "designer",
+    "description": "Intricately embroidered and modern silhouette drapes tailored for receptions and festive soirées.",
+    "image": "assets/images/categories/cat-designer.jpg",
+    "sortOrder": 5,
+    "active": true
+  },
+  {
+    "id": "traditional",
+    "name": "Traditional",
+    "slug": "traditional",
+    "description": "Classic Banarasi brocades and archival heritage motifs passed down through Indian weaving clusters.",
+    "image": "assets/images/categories/cat-traditional.jpg",
+    "sortOrder": 6,
+    "active": true
+  }
+]

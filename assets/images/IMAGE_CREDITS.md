@@ -1,0 +1,35 @@
+# Image Credits & Licensing — Thari & Co.
+
+All photographs in `assets/images/products/`, `assets/images/categories/`, and `assets/images/banners/` are **real saree and handloom weaving photographs** sourced from Wikimedia Commons under open Creative Commons or Public Domain licenses. Zero AI-generated or dummy saree photographs are used.
+
+| Local File | Wikimedia Title | Attribution / Author | License | Source |
+|---|---|---|---|---|
+| `products/kanchipuram-01.jpg` | File:KanchipuramSlik Saree.JPG | Wikiprem | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:KanchipuramSlik_Saree.JPG) |
+| `products/kanchipuram-02.jpg` | File:Kanchipuram silk sareer.JPG | రహ్మానుద్దీన్ | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Kanchipuram_silk_sareer.JPG) |
+| `products/kanchipuram-03.jpg` | File:Bridal-sarees-kanchipuram-pachaiyappas-silks.jpg | Pachaiyappassilk | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Bridal-sarees-kanchipuram-pachaiyappas-silks.jpg) |
+| `products/bridal-01.jpg` | File:Chilly Red Bridal Tissue Silk Saree with Silver and Gold Zari.jpg | Pachaiyappassilk | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Chilly_Red_Bridal_Tissue_Silk_Saree_with_Silver_and_Gold_Zari.jpg) |
+| `products/bridal-02.jpg` | File:Banarasi Silk Saree.jpg | Gurupoo | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Banarasi_Silk_Saree.jpg) |
+| `products/banarasi-01.jpg` | File:Sari, Varanasi, Uttar Pradesh, India, 1960s, silk, gold thread, satin - Textile Museum of Canada - DSC00943.JPG | Daderot | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Sari,_Varanasi,_Uttar_Pradesh,_India,_1960s,_silk,_gold_thread,_satin_-_Textile_Museum_of_Canada_-_DSC00943.JPG) |
+| `products/banarasi-02.jpg` | File:Sari, Varanasi, Uttar Pradesh, India, view 1, 20th century, silk, gold thread - Textile Museum of Canada - DSC00954.JPG | Daderot | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Sari,_Varanasi,_Uttar_Pradesh,_India,_view_1,_20th_century,_silk,_gold_thread_-_Textile_Museum_of_Canada_-_DSC00954.JPG) |
+| `products/banarasi-03.jpg` | File:Banarasi sari pallu by ashish4.JPG | User:आशीष भटनागर | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Banarasi_sari_pallu_by_ashish4.JPG) |
+| `products/banarasi-04.jpg` | File:Benaras brocade sari.jpg | Anilbhardwajnoida | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Benaras_brocade_sari.jpg) |
+| `products/cotton-01.jpg` | File:Mulmul cotton Saree.jpg | Getshoppings333 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Mulmul_cotton_Saree.jpg) |
+| `products/cotton-02.jpg` | File:Mangalagiri Sarees.jpg | Durgarao Vuddanti | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Mangalagiri_Sarees.jpg) |
+| `products/cotton-03.jpg` | File:A traditional Bengali Tant Sari.jpg | Billjones94 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:A_traditional_Bengali_Tant_Sari.jpg) |
+| `products/linen-01.jpg` | File:Kota-doria-saree-15.jpg | Kiransboutique | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Kota-doria-saree-15.jpg) |
+| `products/linen-02.jpg` | File:Chanderi Silk Sari outside a village home in Pranpur. (7045778685).jpg | India Untravelled from India | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Chanderi_Silk_Sari_outside_a_village_home_in_Pranpur._(7045778685).jpg) |
+| `products/designer-01.jpg` | File:Rianta's Designer Saree , Bridal wear , Wedding wear , Riantas.jpg | Rianta's | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Rianta%27s_Designer_Saree_,_Bridal_wear_,_Wedding_wear_,_Riantas.jpg) |
+| `products/designer-02.jpg` | File:Embroidery on a saree 01.jpg | Kritzolina | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Embroidery_on_a_saree_01.jpg) |
+| `products/designer-03.jpg` | File:Embroidery on a saree 03.jpg | Kritzolina | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Embroidery_on_a_saree_03.jpg) |
+| `products/traditional-01.jpg` | File:Sari, Varanasi, Uttar Pradesh, India, view 2, 20th century, silk, gold thread - Textile Museum of Canada - DSC00956.JPG | Daderot | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Sari,_Varanasi,_Uttar_Pradesh,_India,_view_2,_20th_century,_silk,_gold_thread_-_Textile_Museum_of_Canada_-_DSC00956.JPG) |
+| `products/traditional-02.jpg` | File:Border of Tangail sari,from the 1970s.jpg | Subornolota | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Border_of_Tangail_sari,from_the_1970s.jpg) |
+| `products/traditional-03.jpg` | File:'Sari' from Varanasi (north-central India), silk and gold-wrapped silk yarn with supplementary weft brocade.jpg | Unknown authorUnknown author | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:%27Sari%27_from_Varanasi_(north-central_India),_silk_and_gold-wrapped_silk_yarn_with_supplementary_weft_brocade.jpg) |
+| `banners/hero-kanchipuram.jpg` | File:Silk Sari Weaving at Kanchipuram, Tamil Nadu.jpg | McKay Savage | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Silk_Sari_Weaving_at_Kanchipuram,_Tamil_Nadu.jpg) |
+| `banners/hero-banarasi.jpg` | File:Sari, Varanasi, Uttar Pradesh, India, view 2, 20th century, silk, gold thread - Textile Museum of Canada - DSC00956.JPG | Daderot | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Sari,_Varanasi,_Uttar_Pradesh,_India,_view_2,_20th_century,_silk,_gold_thread_-_Textile_Museum_of_Canada_-_DSC00956.JPG) |
+| `banners/promo-handloom.jpg` | File:Complicated hand-loom for silk weaving, Kanchipuram, Tamil Nadu.jpg | McKay Savage | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Complicated_hand-loom_for_silk_weaving,_Kanchipuram,_Tamil_Nadu.jpg) |
+| `categories/cat-kanchipuram.jpg` | File:KanchipuramSlik Saree.JPG | Wikiprem | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:KanchipuramSlik_Saree.JPG) |
+| `categories/cat-cotton.jpg` | File:Mangalagiri Sarees.jpg | Durgarao Vuddanti | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Mangalagiri_Sarees.jpg) |
+| `categories/cat-linen.jpg` | File:Chanderi Silk Sari outside a village home in Pranpur. (7045778685).jpg | India Untravelled from India | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Chanderi_Silk_Sari_outside_a_village_home_in_Pranpur._(7045778685).jpg) |
+| `categories/cat-bridal.jpg` | File:Chilly Red Bridal Tissue Silk Saree with Silver and Gold Zari.jpg | Pachaiyappassilk | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Chilly_Red_Bridal_Tissue_Silk_Saree_with_Silver_and_Gold_Zari.jpg) |
+| `categories/cat-designer.jpg` | File:Rianta's Designer Saree , Bridal wear , Wedding wear , Riantas.jpg | Rianta's | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Rianta%27s_Designer_Saree_,_Bridal_wear_,_Wedding_wear_,_Riantas.jpg) |
+| `categories/cat-traditional.jpg` | File:Banarasi sari pallu by ashish4.JPG | User:आशीष भटनागर | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Banarasi_sari_pallu_by_ashish4.JPG) |

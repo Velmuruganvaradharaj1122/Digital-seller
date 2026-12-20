@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us | Thari &amp; Co.</title>
+  <link rel="icon" href="assets/images/branding/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="site-header-root"></div>
+  <div id="storage-warnings-root"></div>
+
+  <main id="main-content" class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="sep">/</span>
+      <span>Contact Us</span>
+    </nav>
+
+    <header style="margin-bottom:1.75rem;">
+      <span class="section-eyebrow">Boutique Support</span>
+      <h1>Contact Thari &amp; Co.</h1>
+      <p class="section-subtitle">Questions about weave details, bridal curation, or saree care? Reach out using the form below.</p>
+    </header>
+
+    <div class="checkout-layout">
+      <section class="panel-card">
+        <h2>Send an Inquiry</h2>
+        <p class="form-hint" style="margin-bottom:1rem;">Demo storefront: Inquiries are validated locally and are not transmitted over a network.</p>
+        <div id="contact-feedback"></div>
+        <form id="contact-form" novalidate>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="ct-name">Your Name *</label>
+              <input id="ct-name" name="name" type="text" class="form-control" required maxlength="100">
+            </div>
+            <div class="form-field">
+              <label for="ct-email">Email Address *</label>
+              <input id="ct-email" name="email" type="email" class="form-control" required maxlength="120">
+            </div>
+            <div class="form-field form-field--full">
+              <label for="ct-subject">Subject *</label>
+              <input id="ct-subject" name="subject" type="text" class="form-control" required maxlength="120" placeholder="e.g. Bridal Kanchipuram Consultation">
+            </div>
+            <div class="form-field form-field--full">
+              <label for="ct-message">Message *</label>
+              <textarea id="ct-message" name="message" rows="5" class="form-control" required maxlength="1500" placeholder="Tell us about the occasion, preferred fabric, or product SKU…"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top:1.25rem;">Submit Inquiry</button>
+        </form>
+      </section>
+
+      <aside class="summary-card" id="contact-details"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer-root"></div>
+
+  <script src="js/validation.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      await window.ThariStorage.init();
+      window.ThariUI.renderCustomerShell('contact');
+      const s = window.ThariStorage.getSettings();
+      const esc = window.ThariValidation.escapeHtml;
+      document.getElementById('contact-details').innerHTML = `
+        <h2 style="font-size:1.45rem;">Boutique Details</h2>
+        <p style="margin-bottom:0.75rem;"><strong>Address</strong><br>${esc(s.address)}</p>
+        <p style="margin-bottom:0.75rem;"><strong>Phone</strong><br>${esc(s.phone)}</p>
+        <p style="margin-bottom:0.75rem;"><strong>Email</strong><br><a href="mailto:${esc(s.email)}">${esc(s.email)}</a></p>
+        <p style="margin-bottom:0;"><strong>Hours</strong><br>${esc(s.hours)}</p>
+      `;
+
+      const form = document.getElementById('contact-form');
+      const feedback = document.getElementById('contact-feedback');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(form));
+        const res = window.ThariValidation.validateContactForm(data);
+        if (!res.valid) {
+          window.ThariUI.showFormErrors(form, res.errors);
+          return;
+        }
+        window.ThariUI.clearFormErrors(form);
+        feedback.innerHTML = `<div class="notice-banner notice-banner--success" role="status"><span>Thank you, ${esc(res.values.name)}. Your message has been validated locally (Phase 1 demo — no email sent).</span></div>`;
+        form.reset();
+        window.ThariUI.showToast('Inquiry validated (demo mode).', 'success');
+      });
+    });
+  </script>
+</body>
+</html>
