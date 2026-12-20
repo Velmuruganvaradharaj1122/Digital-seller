@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/images/branding/logo-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -34,7 +34,9 @@
       <aside class="filter-sidebar" id="filter-sidebar" aria-label="Catalogue filters">
         <div class="filter-sidebar__head">
           <h2>Filters</h2>
-          <button type="button" class="btn btn-ghost btn-sm mobile-filter-toggle" id="mobile-filter-close" aria-label="Close filters">✕</button>
+          <button type="button" class="btn btn-ghost btn-sm mobile-filter-toggle" id="mobile-filter-close" aria-label="Close filters">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
         </div>
         <div id="filter-sidebar-body"></div>
       </aside>
@@ -42,7 +44,10 @@
       <section aria-label="Saree results">
         <div class="catalog-toolbar">
           <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
-            <button type="button" class="btn btn-outline btn-sm mobile-filter-toggle" id="mobile-filter-open">⚙ Filters</button>
+            <button type="button" class="btn btn-outline btn-sm mobile-filter-toggle" id="mobile-filter-open">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+              <span>Filters</span>
+            </button>
             <span id="catalog-count" style="font-size:0.9rem;color:var(--color-ink-600);font-weight:500;" aria-live="polite">Loading catalogue…</span>
           </div>
           <div style="display:flex;align-items:center;gap:0.5rem;">
@@ -59,7 +64,8 @@
 
         <div id="active-chips" class="active-chips" aria-label="Active filters"></div>
 
-        <div class="product-grid product-grid--3" id="catalog-grid">
+        <div class="product-grid product-grid--4" id="catalog-grid">
+          <div class="skeleton-card"></div>
           <div class="skeleton-card"></div>
           <div class="skeleton-card"></div>
           <div class="skeleton-card"></div>

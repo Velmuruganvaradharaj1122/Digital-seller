@@ -48,11 +48,17 @@
         <div class="admin-main">
           <header class="admin-topbar">
             <div style="display:flex;align-items:center;gap:0.75rem;">
-              <button type="button" class="admin-menu-btn" id="admin-menu-toggle" aria-label="Toggle admin menu">☰ Menu</button>
+              <button type="button" class="admin-menu-btn" id="admin-menu-toggle" aria-label="Toggle admin menu">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <span>Menu</span>
+              </button>
               <strong style="font-family:var(--font-display);font-size:1.25rem;color:var(--color-burgundy-900);">${esc(pageTitle)}</strong>
             </div>
             <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
-              <span class="admin-demo-pill" title="Changes persist only in this browser and origin.">⚠ Demo Mode · Local Browser Only · No Auth</span>
+              <span class="admin-demo-pill" title="Changes persist only in this browser and origin.">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+                <span>Demo Mode · Local Browser Only · No Auth</span>
+              </span>
               <a href="../index.html" class="btn btn-outline btn-sm">Open Store</a>
             </div>
           </header>

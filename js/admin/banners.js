@@ -85,7 +85,7 @@
               </div>
               <h3 style="margin:0 0 0.25rem;">${esc(b.title)}</h3>
               <p style="margin:0 0 0.35rem;font-size:0.88rem;">${esc(b.subtitle)}</p>
-              <small style="color:var(--color-ink-600);">CTA: <strong>${esc(b.ctaLabel)}</strong> → <code>${esc(b.ctaHref)}</code> · Order: ${b.sortOrder ?? 1}</small>
+              <small style="color:var(--color-ink-600);">CTA: <strong>${esc(b.ctaLabel)}</strong> to <code>${esc(b.ctaHref)}</code> · Order: ${b.sortOrder ?? 1}</small>
             </div>
             <div style="display:flex;flex-direction:column;gap:0.4rem;">
               <button type="button" class="btn btn-outline btn-sm" data-edit-ban="${esc(b.id)}">Edit</button>

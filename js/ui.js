@@ -38,12 +38,26 @@
     return { key: 'in', label: `In Stock (${qty})`, cls: 'badge-in-stock' };
   }
 
+  const ICONS = {
+    imageFallback: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>',
+    close: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+    whatsapp: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>',
+  };
+
+  function getWhatsAppUrl(phone, message = '') {
+    const digits = String(phone || '').replace(/\D/g, '');
+    if (digits.length < 10) return null;
+    const normalized = digits.length === 10 ? `91${digits}` : digits;
+    const base = `https://wa.me/${normalized}`;
+    return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+  }
+
   function buildImageHtml(src, alt, options = {}) {
     const { loading = 'lazy', cls = '', extra = '' } = options;
     const safeSrc = String(src || '').trim();
     if (!safeSrc || !global.ThariValidation.isSafeImageSrc(safeSrc)) {
       return `<div class="image-fallback" role="img" aria-label="${esc(alt || 'Saree image unavailable')}">
-        <span aria-hidden="true">❖</span>
+        ${ICONS.imageFallback}
         <span>Photograph unavailable</span>
       </div>`;
     }
@@ -67,7 +81,7 @@
         fallback.className = 'image-fallback';
         fallback.setAttribute('role', 'img');
         fallback.setAttribute('aria-label', img.alt || 'Image failed to load');
-        fallback.innerHTML = `<span aria-hidden="true">❖</span><span>Image unavailable</span>`;
+        fallback.innerHTML = `${ICONS.imageFallback}<span>Image unavailable</span>`;
         img.replaceWith(fallback);
       });
     });
@@ -83,13 +97,13 @@
         img.addEventListener('error', () => {
           const fallback = document.createElement('div');
           fallback.className = 'image-fallback';
-          fallback.innerHTML = `<span aria-hidden="true">❖</span><span>Image unavailable</span>`;
+          fallback.innerHTML = `${ICONS.imageFallback}<span>Image unavailable</span>`;
           img.replaceWith(fallback);
         });
       } else {
         const fallback = document.createElement('div');
         fallback.className = 'image-fallback';
-        fallback.innerHTML = `<span aria-hidden="true">❖</span><span>Uploaded image missing</span>`;
+        fallback.innerHTML = `${ICONS.imageFallback}<span>Uploaded image missing</span>`;
         img.replaceWith(fallback);
       }
     }
@@ -293,7 +307,7 @@
         <aside class="nav-drawer" id="mobile-nav-drawer" aria-label="Mobile navigation">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <strong style="font-family:var(--font-display);font-size:1.35rem;color:var(--color-burgundy-900);">${esc(settings.storeName)}</strong>
-            <button type="button" class="btn btn-ghost btn-sm" id="mobile-menu-close" aria-label="Close menu">✕</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="mobile-menu-close" aria-label="Close menu">${ICONS.close}</button>
           </div>
           <form action="shop.html" method="get" role="search">
             <label for="mobile-search-input" class="sr-only">Search sarees</label>
@@ -355,6 +369,9 @@
                   <li>${esc(settings.address)}</li>
                   <li>${esc(settings.phone)}</li>
                   <li><a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a></li>
+                  ${getWhatsAppUrl(settings.phone, `Hello ${settings.storeName}, I would like to enquire about your saree collection.`)
+                    ? `<li><a href="${esc(getWhatsAppUrl(settings.phone, `Hello ${settings.storeName}, I would like to enquire about your saree collection.`))}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.35rem;color:var(--color-gold-400);">${ICONS.whatsapp}<span>WhatsApp Enquiry</span></a></li>`
+                    : ''}
                   <li>${esc(settings.hours)}</li>
                 </ul>
               </div>
@@ -410,6 +427,8 @@
   }
 
   global.ThariUI = {
+    ICONS,
+    getWhatsAppUrl,
     formatINR,
     getPricing,
     getStockInfo,

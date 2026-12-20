@@ -20,7 +20,7 @@
             <h1>Timeless Indian Handloom Sarees</h1>
             <p>Discover heirloom Kanchipuram silks, breathable cottons, linens, and bridal weaves crafted for enduring grace.</p>
             <div class="hero-actions">
-              <a href="shop.html" class="btn btn-gold">Explore Collection</a>
+              <a href="shop.html" class="btn btn-gold">Shop Collection</a>
             </div>
           </div>
         </section>

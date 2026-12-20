@@ -95,7 +95,7 @@
         <div class="cart-list">
           ${rowsHtml}
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-top:0.5rem;">
-            <a href="shop.html" class="btn btn-ghost">← Continue Shopping</a>
+            <a href="shop.html" class="btn btn-ghost">Continue Shopping</a>
             <button type="button" class="btn btn-ghost" id="clear-cart-btn">Clear Cart</button>
           </div>
         </div>

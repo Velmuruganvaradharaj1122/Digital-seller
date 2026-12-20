@@ -84,6 +84,9 @@
     document.title = 'Product Not Found | Thari & Co.';
   }
 
+  const ZOOM_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>';
+  const CLOSE_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+
   function renderProduct() {
     const params = new URLSearchParams(window.location.search);
     const productId = (params.get('id') || '').trim();
@@ -125,7 +128,7 @@
             <div id="gallery-main-inner" style="width:100%;height:100%;">
               ${window.ThariUI.buildImageHtml(images[0], product.name, { loading: 'eager' })}
             </div>
-            <button type="button" class="gallery-zoom-btn" id="gallery-zoom-toggle" aria-pressed="false">🔍 Zoom</button>
+            <button type="button" class="gallery-zoom-btn" id="gallery-zoom-toggle" aria-pressed="false">${ZOOM_ICON}<span>Zoom</span></button>
           </div>
           ${images.length > 1 ? `
             <div class="gallery-thumbs" role="tablist" aria-label="Product thumbnails">
@@ -182,6 +185,12 @@
               <button type="button" class="btn btn-gold" id="pdp-buy-btn" ${stock.key === 'out' ? 'disabled aria-disabled="true"' : ''}>
                 Buy Now
               </button>
+              ${(() => {
+                const s = window.ThariStorage.getSettings();
+                const msg = `Hello ${s.storeName}, I would like to enquire about "${product.name}" (SKU: ${product.sku || product.id}, Price: ${window.ThariUI.formatINR(pricing.finalPrice)}).`;
+                const wa = window.ThariUI.getWhatsAppUrl(s.phone, msg);
+                return wa ? `<a href="${esc(wa)}" target="_blank" rel="noopener" class="btn btn-whatsapp">${window.ThariUI.ICONS.whatsapp}<span>WhatsApp Enquiry</span></a>` : '';
+              })()}
             </div>
             <div id="pdp-qty-error" class="form-error" role="alert" style="display:none;"></div>
           </div>
@@ -199,7 +208,7 @@
       zoomed = on;
       galleryMain.classList.toggle('is-zoomed', on);
       zoomBtn.setAttribute('aria-pressed', String(on));
-      zoomBtn.textContent = on ? '✕ Exit Zoom' : '🔍 Zoom';
+      zoomBtn.innerHTML = on ? `${CLOSE_ICON}<span>Exit Zoom</span>` : `${ZOOM_ICON}<span>Zoom</span>`;
       const img = galleryInner.querySelector('img');
       if (img && !on) img.style.transformOrigin = 'center center';
     };
@@ -306,13 +315,13 @@
       const others = window.ThariStorage.getProducts().filter((p) => p.active !== false && p.id !== product.id);
       const sameCat = others.filter((p) => p.categoryId === product.categoryId);
       const rest = others.filter((p) => p.categoryId !== product.categoryId);
-      const related = [...sameCat, ...rest].slice(0, 3);
+      const related = [...sameCat, ...rest].slice(0, 4);
       if (related.length > 0) {
         relHost.innerHTML = `
           <div style="margin-top:3rem;">
             <span class="section-eyebrow">You May Also Admire</span>
             <h2>Related Sarees</h2>
-            <div class="product-grid product-grid--3">
+            <div class="product-grid product-grid--4">
               ${related.map((p) => window.ThariUI.renderProductCard(p, catMap)).join('')}
             </div>
           </div>

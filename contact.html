@@ -7,7 +7,7 @@
   <link rel="icon" href="assets/images/branding/logo-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -73,12 +73,14 @@
       window.ThariUI.renderCustomerShell('contact');
       const s = window.ThariStorage.getSettings();
       const esc = window.ThariValidation.escapeHtml;
+      const wa = window.ThariUI.getWhatsAppUrl(s.phone, `Hello ${s.storeName}, I have a question regarding your saree collection.`);
       document.getElementById('contact-details').innerHTML = `
         <h2 style="font-size:1.45rem;">Boutique Details</h2>
         <p style="margin-bottom:0.75rem;"><strong>Address</strong><br>${esc(s.address)}</p>
         <p style="margin-bottom:0.75rem;"><strong>Phone</strong><br>${esc(s.phone)}</p>
         <p style="margin-bottom:0.75rem;"><strong>Email</strong><br><a href="mailto:${esc(s.email)}">${esc(s.email)}</a></p>
-        <p style="margin-bottom:0;"><strong>Hours</strong><br>${esc(s.hours)}</p>
+        <p style="margin-bottom:${wa ? '1rem' : '0'};"><strong>Hours</strong><br>${esc(s.hours)}</p>
+        ${wa ? `<a href="${esc(wa)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm btn-block">${window.ThariUI.ICONS.whatsapp}<span>Enquire on WhatsApp</span></a>` : ''}
       `;
 
       const form = document.getElementById('contact-form');

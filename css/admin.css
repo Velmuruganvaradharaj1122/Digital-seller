@@ -1,24 +1,25 @@
 /* ==========================================================================
    Thari & Co. — Admin Dashboard Styles (css/admin.css)
+   Clean, flat, accessible administration aligned with boutique palette
    ========================================================================== */
 
 .admin-body {
-  background: #F4EFE7;
+  background: var(--color-ivory-50);
 }
 
 .admin-shell {
   display: grid;
-  grid-template-columns: 250px 1fr;
+  grid-template-columns: 244px 1fr;
   min-height: 100vh;
 }
 
 .admin-sidebar {
-  background: var(--color-burgundy-950);
+  background: var(--color-maroon-950);
   color: var(--color-ivory-100);
   display: flex;
   flex-direction: column;
   padding: var(--space-5);
-  border-right: 2px solid var(--color-gold-500);
+  border-right: 1px solid var(--color-gold-500);
   position: sticky;
   top: 0;
   height: 100vh;
@@ -31,25 +32,25 @@
   gap: var(--space-3);
   padding-bottom: var(--space-5);
   margin-bottom: var(--space-5);
-  border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+  border-bottom: 1px solid rgba(201, 164, 92, 0.25);
   color: #fff;
 }
 
 .admin-brand img {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
 }
 
 .admin-brand strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   letter-spacing: 0.06em;
   line-height: 1.05;
 }
 
 .admin-brand span {
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-gold-400);
@@ -57,36 +58,37 @@
 
 .admin-nav {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.25rem;
 }
 
 .admin-nav a {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.68rem 0.85rem;
-  border-radius: var(--radius-sm);
-  color: rgba(242, 234, 223, 0.86);
-  font-size: 0.9rem;
-  font-weight: 500;
-  transition: background var(--transition-fast), color var(--transition-fast);
+  padding: 0.62rem 0.8rem;
+  color: rgba(255, 249, 240, 0.84);
+  font-size: 0.86rem;
+  font-weight: 400;
+  border-left: 2px solid transparent;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .admin-nav a:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.06);
   color: #fff;
 }
 
 .admin-nav a.is-active {
-  background: var(--color-burgundy-700);
+  background: var(--color-maroon-700);
   color: #fff;
-  border-left: 3px solid var(--color-gold-500);
+  font-weight: 500;
+  border-left-color: var(--color-gold-500);
 }
 
 .admin-sidebar__footer {
   margin-top: auto;
   padding-top: var(--space-5);
-  border-top: 1px solid rgba(197, 160, 89, 0.22);
+  border-top: 1px solid rgba(201, 164, 92, 0.22);
   display: grid;
   gap: var(--space-2);
 }
@@ -112,13 +114,12 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.28rem 0.72rem;
-  border-radius: var(--radius-pill);
+  padding: 0.26rem 0.65rem;
   background: var(--color-warning-bg);
   color: var(--color-warning);
-  border: 1px solid rgba(140, 82, 13, 0.25);
-  font-size: 0.75rem;
-  font-weight: 600;
+  border: 1px solid rgba(122, 71, 10, 0.25);
+  font-size: 0.72rem;
+  font-weight: 500;
 }
 
 .admin-content {
@@ -137,7 +138,7 @@
 }
 
 .admin-page-header h1 {
-  font-size: 2.1rem;
+  font-size: 2rem;
   margin-bottom: var(--space-1);
 }
 
@@ -152,10 +153,8 @@
 .kpi-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-top: 3px solid var(--color-burgundy-700);
-  border-radius: var(--radius-md);
+  border-top: 2px solid var(--color-maroon-700);
   padding: var(--space-5);
-  box-shadow: var(--shadow-xs);
 }
 
 .kpi-card--gold { border-top-color: var(--color-gold-500); }
@@ -163,25 +162,25 @@
 .kpi-card--danger { border-top-color: var(--color-danger); }
 
 .kpi-label {
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--color-ink-600);
+  color: var(--color-charcoal-600);
 }
 
 .kpi-value {
   font-family: var(--font-display);
-  font-size: 2.4rem;
-  font-weight: 700;
-  color: var(--color-burgundy-900);
+  font-size: 2.3rem;
+  font-weight: 600;
+  color: var(--color-charcoal-900);
   line-height: 1.1;
   margin: var(--space-2) 0 var(--space-1);
 }
 
 .kpi-note {
-  font-size: 0.8rem;
-  color: var(--color-ink-600);
+  font-size: 0.78rem;
+  color: var(--color-charcoal-600);
 }
 
 /* Admin Tables */
@@ -190,19 +189,18 @@
   overflow-x: auto;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
 }
 
 .admin-table {
   width: 100%;
   border-collapse: collapse;
   min-width: 720px;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
 }
 
 .admin-table th,
 .admin-table td {
-  padding: 0.78rem 0.9rem;
+  padding: 0.74rem 0.85rem;
   border-bottom: 1px solid var(--color-ivory-200);
   text-align: left;
   vertical-align: middle;
@@ -210,9 +208,9 @@
 
 .admin-table th {
   background: var(--color-ivory-100);
-  color: var(--color-burgundy-900);
-  font-size: 0.75rem;
-  font-weight: 700;
+  color: var(--color-charcoal-900);
+  font-size: 0.72rem;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   white-space: nowrap;
@@ -232,8 +230,7 @@
 
 .table-thumb {
   width: 48px;
-  height: 62px;
-  border-radius: var(--radius-sm);
+  height: 64px;
   overflow: hidden;
   background: var(--color-ivory-100);
   border: 1px solid var(--color-border);
@@ -262,24 +259,24 @@
 }
 
 .upload-dropzone {
-  border: 2px dashed var(--color-border-strong);
-  border-radius: var(--radius-md);
+  border: 1px dashed var(--color-border-strong);
   padding: var(--space-5);
   text-align: center;
   background: var(--color-ivory-50);
   cursor: pointer;
+  font-size: 0.86rem;
   transition: border-color var(--transition-fast), background var(--transition-fast);
 }
 
 .upload-dropzone:hover,
 .upload-dropzone.is-dragover {
-  border-color: var(--color-burgundy-700);
-  background: var(--color-burgundy-100);
+  border-color: var(--color-maroon-700);
+  background: var(--color-maroon-100);
 }
 
 .image-preview-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
   gap: var(--space-3);
   margin-top: var(--space-3);
 }
@@ -287,7 +284,6 @@
 .image-preview-item {
   position: relative;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
   overflow: hidden;
   aspect-ratio: 3 / 4;
   background: var(--color-ivory-100);
@@ -303,46 +299,45 @@
   position: absolute;
   top: 4px;
   right: 4px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
+  width: 22px;
+  height: 22px;
   border: 0;
-  background: rgba(54, 11, 24, 0.85);
+  background: rgba(34, 34, 34, 0.85);
   color: #fff;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   line-height: 1;
 }
 
 .bar-row {
   display: grid;
-  grid-template-columns: 140px 1fr 48px;
+  grid-template-columns: 140px 1fr 40px;
   gap: var(--space-3);
   align-items: center;
   margin-bottom: var(--space-3);
-  font-size: 0.88rem;
+  font-size: 0.84rem;
 }
 
 .bar-track {
-  height: 10px;
-  border-radius: var(--radius-pill);
+  height: 8px;
   background: var(--color-ivory-200);
   overflow: hidden;
 }
 
 .bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--color-burgundy-700), var(--color-gold-500));
-  border-radius: var(--radius-pill);
+  background: var(--color-maroon-700);
 }
 
 .admin-menu-btn {
   display: none;
-  background: var(--color-ivory-100);
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--color-surface);
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
-  padding: 0.4rem 0.65rem;
-  color: var(--color-burgundy-900);
-  font-weight: 600;
+  padding: 0.42rem 0.65rem;
+  color: var(--color-charcoal-900);
+  font-size: 0.82rem;
+  font-weight: 500;
 }
 
 .dashboard-split {
@@ -362,14 +357,15 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-weight: 500;
+  font-size: 0.86rem;
+  font-weight: 400;
   cursor: pointer;
 }
 
 .checkbox-row input {
-  accent-color: var(--color-burgundy-700);
-  width: 16px;
-  height: 16px;
+  accent-color: var(--color-maroon-700);
+  width: 15px;
+  height: 15px;
 }
 
 @media (max-width: 1120px) {
@@ -390,7 +386,6 @@
 
   .admin-menu-btn {
     display: inline-flex;
-    align-items: center;
   }
 
   .admin-sidebar {
@@ -401,11 +396,13 @@
     width: 260px;
     z-index: 500;
     transform: translateX(-105%);
-    transition: transform var(--transition-base);
+    visibility: hidden;
+    transition: transform var(--transition-base), visibility var(--transition-base);
   }
 
   .admin-sidebar.is-open {
     transform: translateX(0);
+    visibility: visible;
   }
 
   .admin-content {
