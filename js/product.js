@@ -321,7 +321,7 @@
           <div style="margin-top:3rem;">
             <span class="section-eyebrow">You May Also Admire</span>
             <h2>Related Sarees</h2>
-            <div class="product-grid product-grid--4">
+            <div class="v3-grid">
               ${related.map((p) => window.ThariUI.renderProductCard(p, catMap)).join('')}
             </div>
           </div>
@@ -338,6 +338,7 @@
     renderProduct();
     window.ThariStorage.onSync((evt) => {
       if (evt.type === 'CART_UPDATED') window.ThariUI.updateCartBadge();
+      else if (evt.type === 'WISHLIST_UPDATED') window.ThariUI.updateWishlistBadge();
       else renderProduct();
     });
   });

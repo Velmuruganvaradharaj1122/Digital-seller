@@ -177,6 +177,26 @@
     const careInstructions = sanitizeText(data.careInstructions, 500);
     const dimensions = sanitizeText(data.dimensions, 120);
     const origin = sanitizeText(data.origin, 100);
+    const collection = sanitizeText(data.collection, 80);
+
+    // Optional real color variants (strictly validated; never fabricated)
+    const cleanVariants = [];
+    if (Array.isArray(data.variants)) {
+      for (const v of data.variants.slice(0, 12)) {
+        if (!v || typeof v !== 'object') continue;
+        const vName = sanitizeText(v.name, 40);
+        if (!vName) continue;
+        const vHex = /^#[0-9a-fA-F]{6}$/.test(String(v.hex || '').trim())
+          ? String(v.hex).trim().toUpperCase()
+          : colorHex;
+        const vImg = sanitizeText(v.image, 500);
+        if (vImg && !isSafeImageSrc(vImg)) {
+          errors.variants = `Invalid image source on variant "${vName}".`;
+          break;
+        }
+        cleanVariants.push({ name: vName, hex: vHex, image: vImg || '' });
+      }
+    }
 
     if (!name || name.length < 3) {
       errors.name = 'Product name is required (at least 3 characters).';
@@ -260,6 +280,8 @@
         careInstructions: careInstructions || 'Dry clean only. Store folded in soft muslin cloth away from direct sunlight.',
         dimensions: dimensions || '6.2 m (incl. 0.8 m unstitched blouse piece)',
         origin: origin || 'Handwoven in India',
+        collection,
+        variants: cleanVariants,
         images: validImages,
         featured: Boolean(data.featured),
         newArrival: Boolean(data.newArrival),

@@ -337,6 +337,8 @@
     window.ThariStorage.onSync((evt) => {
       if (evt.type === 'CART_UPDATED') {
         window.ThariUI.updateCartBadge();
+      } else if (evt.type === 'WISHLIST_UPDATED') {
+        window.ThariUI.updateWishlistBadge();
       } else {
         renderFilterSidebar();
         applyFiltersAndRender();

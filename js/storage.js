@@ -12,6 +12,7 @@
     banners: 'thari_v2_banners',
     settings: 'thari_v2_settings',
     cart: 'thari_v2_cart',
+    wishlist: 'thari_v2_wishlist',
     meta: 'thari_v2_meta',
     orders: 'thari_v2_demo_orders',
   };
@@ -324,11 +325,16 @@
     const res = saveProducts(next);
     if (!res.ok) return res;
 
-    // Clean orphaned product references from cart immediately
+    // Clean orphaned product references from cart and wishlist immediately
     const cart = getCart();
     const nextCart = cart.filter((item) => item.productId !== id);
     if (nextCart.length !== cart.length) {
       saveCart(nextCart);
+    }
+    const wl = getWishlist();
+    const nextWl = wl.filter((pid) => pid !== id);
+    if (nextWl.length !== wl.length) {
+      saveWishlist(nextWl);
     }
 
     runMediaGarbageCollection();
@@ -441,6 +447,46 @@
     return getCart().reduce((sum, item) => sum + item.qty, 0);
   }
 
+  // Persistent Wishlist (same-browser LocalStorage)
+  function getWishlist() {
+    const r = safeRead(KEYS.wishlist, Array.isArray);
+    if (!r.ok || !r.value) return [];
+    const liveIds = new Set(getProducts().filter((p) => p.active !== false).map((p) => p.id));
+    return [...new Set(r.value.filter((id) => typeof id === 'string' && (liveIds.size === 0 || liveIds.has(id))))];
+  }
+
+  function saveWishlist(list) {
+    const res = safeWrite(KEYS.wishlist, [...new Set(list)]);
+    if (res.ok) broadcast('WISHLIST_UPDATED');
+    return res;
+  }
+
+  function isWishlisted(productId) {
+    return getWishlist().includes(productId);
+  }
+
+  function toggleWishlist(productId) {
+    const prod = getProductById(productId);
+    if (!prod || prod.active === false) {
+      return { ok: false, error: 'This saree is no longer available.' };
+    }
+    const list = getWishlist();
+    const idx = list.indexOf(productId);
+    let added = false;
+    if (idx >= 0) {
+      list.splice(idx, 1);
+    } else {
+      list.unshift(productId);
+      added = true;
+    }
+    const res = saveWishlist(list);
+    return res.ok ? { ok: true, added, count: list.length } : res;
+  }
+
+  function getWishlistCount() {
+    return getWishlist().length;
+  }
+
   function saveDemoOrder(order) {
     const existing = safeRead(KEYS.orders, Array.isArray).value || [];
     existing.unshift(order);
@@ -543,6 +589,10 @@
     getSettings,
     getCart,
     getCartCount,
+    getWishlist,
+    isWishlisted,
+    toggleWishlist,
+    getWishlistCount,
     saveProducts,
     saveCategories,
     saveBanners,

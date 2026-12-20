@@ -10,6 +10,7 @@
 
   let editingId = null;
   let draftImages = [];
+  let draftVariants = [];
   let formDirty = false;
   let listSearch = '';
   let listCategory = '';
@@ -88,6 +89,10 @@
                 <input id="pf-origin" name="origin" type="text" class="form-control" maxlength="100" placeholder="e.g. Kanchipuram, Tamil Nadu">
               </div>
               <div class="form-field form-field--full">
+                <label for="pf-collection">Collection Label (Optional — shown above card title)</label>
+                <input id="pf-collection" name="collection" type="text" class="form-control" maxlength="80" placeholder="e.g. The Heritage Edit (defaults to category name)">
+              </div>
+              <div class="form-field form-field--full">
                 <label for="pf-dimensions">Dimensions</label>
                 <input id="pf-dimensions" name="dimensions" type="text" class="form-control" maxlength="120" value="6.2 m (incl. 0.8 m unstitched blouse piece)">
               </div>
@@ -113,6 +118,14 @@
                 </div>
                 <div id="img-upload-error" data-error-for="images" data-static-error="1" class="form-error" style="display:none;"></div>
                 <div class="image-preview-list" id="image-preview-list"></div>
+              </div>
+
+              <div class="form-field form-field--full">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+                  <label style="margin:0;">Real Color Variants (Optional — swatches show when 2+ exist)</label>
+                  <button type="button" class="btn btn-outline btn-sm" id="add-variant-btn">+ Add Color Variant</button>
+                </div>
+                <div id="variants-list" style="display:grid;gap:0.5rem;margin-top:0.4rem;"></div>
               </div>
             </div>
 
@@ -195,10 +208,12 @@
       discountPercent: form.elements.discountPercent.value,
       stock: form.elements.stock.value,
       origin: form.elements.origin.value,
+      collection: form.elements.collection.value,
       dimensions: form.elements.dimensions.value,
       description: form.elements.description.value,
       careInstructions: form.elements.careInstructions.value,
       images: [...draftImages],
+      variants: draftVariants.filter((v) => v && v.name.trim()).map((v) => ({ name: v.name.trim(), hex: v.hex || '#641E32', image: (v.image || '').trim() })),
       featured: form.elements.featured.checked,
       newArrival: form.elements.newArrival.checked,
       bestSeller: form.elements.bestSeller.checked,
@@ -220,8 +235,11 @@
       price: Math.max(0, Number(d.price) || 0),
       discountPercent: Math.min(90, Math.max(0, Number(d.discountPercent) || 0)),
       stock: Math.max(0, parseInt(d.stock, 10) || 0),
+      collection: d.collection.trim(),
+      variants: d.variants,
       images: draftImages,
       featured: d.featured,
+      bestSeller: d.bestSeller,
       newArrival: d.newArrival,
     };
     previewHost.innerHTML = window.ThariUI.renderProductCard(mock, catMap);
@@ -287,6 +305,7 @@
       form.elements.discountPercent.value = p.discountPercent ?? 0;
       form.elements.stock.value = p.stock ?? 0;
       form.elements.origin.value = p.origin || '';
+      form.elements.collection.value = p.collection || '';
       form.elements.dimensions.value = p.dimensions || '';
       form.elements.description.value = p.description || '';
       form.elements.careInstructions.value = p.careInstructions || '';
@@ -295,6 +314,7 @@
       form.elements.bestSeller.checked = Boolean(p.bestSeller);
       form.elements.active.checked = p.active !== false;
       draftImages = Array.isArray(p.images) ? [...p.images] : [];
+      draftVariants = Array.isArray(p.variants) ? p.variants.map((v) => ({ ...v })) : [];
     } else {
       editingId = null;
       heading.textContent = 'Add New Saree';
@@ -305,20 +325,53 @@
       form.elements.discountPercent.value = 0;
       form.elements.stock.value = 5;
       draftImages = [];
+      draftVariants = [];
     }
 
     formDirty = false;
     section.style.display = 'block';
     renderImageThumbs();
+    renderVariantRows();
     renderPreview();
     section.scrollIntoView({ behavior: 'smooth', block: 'start' });
     form.elements.name.focus();
+  }
+
+  function renderVariantRows() {
+    const host = document.getElementById('variants-list');
+    if (!host) return;
+    if (draftVariants.length === 0) {
+      host.innerHTML = '<span class="form-hint">No color variants added. Product cards hide swatches automatically when none exist.</span>';
+      return;
+    }
+    host.innerHTML = draftVariants.map((v, i) => `
+      <div style="display:grid;grid-template-columns:1fr 56px 1fr auto;gap:0.45rem;align-items:center;">
+        <input type="text" class="form-control" data-var-name="${i}" maxlength="40" placeholder="Color name" value="${esc(v.name || '')}">
+        <input type="color" class="form-control" data-var-hex="${i}" style="height:36px;padding:2px;" value="${esc(/^#[0-9a-fA-F]{6}$/.test(v.hex || '') ? v.hex : '#641E32')}">
+        <input type="text" class="form-control" data-var-img="${i}" maxlength="500" placeholder="Optional image path / URL" value="${esc(v.image || '')}">
+        <button type="button" class="btn btn-ghost btn-sm" data-rm-var="${i}" aria-label="Remove variant ${i + 1}">Remove</button>
+      </div>
+    `).join('');
+
+    host.querySelectorAll('[data-var-name]').forEach((el) => {
+      el.addEventListener('input', () => { draftVariants[Number(el.dataset.varName)].name = el.value; formDirty = true; renderPreview(); });
+    });
+    host.querySelectorAll('[data-var-hex]').forEach((el) => {
+      el.addEventListener('input', () => { draftVariants[Number(el.dataset.varHex)].hex = el.value; formDirty = true; renderPreview(); });
+    });
+    host.querySelectorAll('[data-var-img]').forEach((el) => {
+      el.addEventListener('input', () => { draftVariants[Number(el.dataset.varImg)].image = el.value; formDirty = true; renderPreview(); });
+    });
+    host.querySelectorAll('[data-rm-var]').forEach((btn) => {
+      btn.addEventListener('click', () => { draftVariants.splice(Number(btn.dataset.rmVar), 1); formDirty = true; renderVariantRows(); renderPreview(); });
+    });
   }
 
   function closeEditor() {
     document.getElementById('product-editor-section').style.display = 'none';
     editingId = null;
     draftImages = [];
+    draftVariants = [];
     formDirty = false;
   }
 
@@ -351,6 +404,11 @@
     document.getElementById('new-product-btn').addEventListener('click', () => openEditor(null));
     document.getElementById('cancel-editor-btn').addEventListener('click', closeEditor);
     document.getElementById('reset-form-btn').addEventListener('click', () => openEditor(editingId));
+    document.getElementById('add-variant-btn').addEventListener('click', () => {
+      draftVariants.push({ name: '', hex: '#641E32', image: draftImages[0] || '' });
+      formDirty = true;
+      renderVariantRows();
+    });
 
     form.addEventListener('input', () => {
       formDirty = true;

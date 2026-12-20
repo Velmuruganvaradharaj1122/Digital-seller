@@ -108,19 +108,19 @@
       }).join('') || '<p>No categories available.</p>';
     }
 
-    // Featured Collections
-    const featured = products.filter((p) => p.featured).slice(0, 4);
+    // Featured Collections (6 on wide desktop to align seamlessly with V3 compact grid)
+    const featured = products.filter((p) => p.featured).slice(0, 6);
     const featuredHost = document.getElementById('home-featured');
     if (featuredHost) {
-      featuredHost.innerHTML = (featured.length ? featured : products.slice(0, 4))
+      featuredHost.innerHTML = (featured.length ? featured : products.slice(0, 6))
         .map((p) => window.ThariUI.renderProductCard(p, catMap)).join('');
     }
 
     // New Arrivals
-    const arrivals = products.filter((p) => p.newArrival).slice(0, 4);
+    const arrivals = products.filter((p) => p.newArrival).slice(0, 6);
     const arrivalsHost = document.getElementById('home-arrivals');
     if (arrivalsHost) {
-      arrivalsHost.innerHTML = (arrivals.length ? arrivals : products.slice(0, 4))
+      arrivalsHost.innerHTML = (arrivals.length ? arrivals : products.slice(0, 6))
         .map((p) => window.ThariUI.renderProductCard(p, catMap)).join('');
     }
 
@@ -149,10 +149,10 @@
     }
 
     // Best Sellers
-    const best = products.filter((p) => p.bestSeller).slice(0, 4);
+    const best = products.filter((p) => p.bestSeller).slice(0, 6);
     const bestHost = document.getElementById('home-bestsellers');
     if (bestHost) {
-      bestHost.innerHTML = (best.length ? best : products.slice(0, 4))
+      bestHost.innerHTML = (best.length ? best : products.slice(0, 6))
         .map((p) => window.ThariUI.renderProductCard(p, catMap)).join('');
     }
 
@@ -165,6 +165,8 @@
     window.ThariStorage.onSync((evt) => {
       if (evt.type === 'CART_UPDATED') {
         window.ThariUI.updateCartBadge();
+      } else if (evt.type === 'WISHLIST_UPDATED') {
+        window.ThariUI.updateWishlistBadge();
       } else {
         renderHome();
       }

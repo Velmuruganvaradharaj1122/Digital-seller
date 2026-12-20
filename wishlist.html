@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saved Wishlist | Thari &amp; Co.</title>
+  <meta name="description" content="Your saved Thari & Co. handloom sarees stored locally in this browser.">
+  <link rel="icon" href="assets/images/branding/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/cards-v3.css">
+</head>
+<body>
+  <div id="site-header-root"></div>
+  <div id="storage-warnings-root"></div>
+
+  <main id="main-content" class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="sep">/</span>
+      <span>Wishlist</span>
+    </nav>
+
+    <header style="margin-bottom:1.5rem;">
+      <span class="section-eyebrow">Saved Pieces</span>
+      <h1>Your Wishlist</h1>
+      <p class="section-subtitle" id="wishlist-count-label">Saved sarees persist in this browser only.</p>
+    </header>
+
+    <div id="wishlist-root"></div>
+  </main>
+
+  <div id="site-footer-root"></div>
+
+  <script src="js/validation.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      function renderWishlist() {
+        const root = document.getElementById('wishlist-root');
+        const label = document.getElementById('wishlist-count-label');
+        const ids = window.ThariStorage.getWishlist();
+        const catMap = window.ThariUI.renderCategoryMap();
+        const items = ids.map((id) => window.ThariStorage.getProductById(id)).filter((p) => p && p.active !== false);
+
+        window.ThariUI.updateWishlistBadge();
+        label.textContent = items.length === 0
+          ? 'No sarees saved yet. Items persist locally in this browser.'
+          : `${items.length} saved saree${items.length === 1 ? '' : 's'} — persisted locally in this browser.`;
+
+        if (items.length === 0) {
+          root.innerHTML = `
+            <div class="empty-state">
+              <h2>Your Wishlist is Empty</h2>
+              <p>Tap the heart icon on any saree card to save your favourite drapes here for later comparison.</p>
+              <a href="shop.html" class="btn btn-primary">Shop Collection</a>
+            </div>
+          `;
+          return;
+        }
+
+        root.innerHTML = `<div class="v3-grid v3-grid--wide">${items.map((p) => window.ThariUI.renderProductCard(p, catMap)).join('')}</div>`;
+        window.ThariUI.hydrateImages(root);
+      }
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        await window.ThariStorage.init();
+        window.ThariUI.renderCustomerShell('');
+        renderWishlist();
+        document.addEventListener('thari:wishlist-change', renderWishlist);
+        window.ThariStorage.onSync((evt) => {
+          window.ThariUI.updateCartBadge();
+          window.ThariUI.updateWishlistBadge();
+          if (evt.type !== 'CART_UPDATED') renderWishlist();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
